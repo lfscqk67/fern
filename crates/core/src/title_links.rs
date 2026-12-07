@@ -212,7 +212,7 @@ impl TitleDocument {
             } else {
                 return false;
             }
-            !span.is_empty() && !self.visible[span.clone()].trim().is_empty()
+            span.start < span.end && !self.visible[span.clone()].trim().is_empty()
         });
         let mut source = String::new();
         let mut at = 0;
